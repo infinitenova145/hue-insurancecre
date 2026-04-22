@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Commercial Real Estate Insurance Quote Portal | Hue Insurance</title>
+<meta name="description" content="Submit a commercial property insurance quote request for your closing. Built for CRE brokers, lenders, and title agents in DC, Maryland, and Virginia. We respond same business day with coverage options that meet lender requirements."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d2d4a;--navy-deep:#071d30;--teal:#1a9e75;--teal-light:#e1f5ee;--teal-mid:#5dcaa5;
+  --sky:#e8f4fd;--warm-white:#fafaf8;--off-white:#f5f4f0;
+  --border:rgba(13,45,74,0.10);--border-mid:rgba(13,45,74,0.18);
+  --text-dark:#0d2d4a;--text-mid:#3a5570;--text-muted:#6d8ba3;
+  --font-display:'DM Serif Display',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;
+  --radius:12px;--radius-lg:20px;
+  --shadow-sm:0 1px 3px rgba(13,45,74,0.08),0 1px 2px rgba(13,45,74,0.04);
+  --shadow-md:0 4px 16px rgba(13,45,74,0.10),0 1px 4px rgba(13,45,74,0.06);
+  --shadow-lg:0 20px 60px rgba(13,45,74,0.15),0 4px 16px rgba(13,45,74,0.08);
+  --transition:0.22s cubic-bezier(0.4,0,0.2,1);
+  /* CRE accent — deep slate-steel, distinct from all other portals */
+  --cre:#1e4d8c;--cre-light:#dbeafe;--cre-mid:#93c5fd;--cre-dark:#1e3a5f
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:#edf1f7;color:var(--text-dark);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+.container{max-width:1200px;margin:0 auto;padding:0 28px}
+.container-narrow{max-width:800px;margin:0 auto;padding:0 28px}
+
+/* ── TOP BAR ── */
+.top-bar{background:var(--navy-deep);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:200;gap:20px}
+.tb-logo-wrap{display:flex;align-items:center;gap:12px;text-decoration:none}
+.tb-flower{height:36px;width:auto;display:block}
+.tb-wordmark{display:flex;flex-direction:column;line-height:1;gap:1px}
+.tb-wordmark-top{font-family:var(--font-display);font-size:16px;color:#fff;letter-spacing:.01em}
+.tb-wordmark-sub{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:.08em;text-transform:uppercase}
+.top-bar-badge{background:rgba(147,197,253,0.18);border:1px solid rgba(147,197,253,0.30);color:var(--cre-mid);padding:4px 14px;border-radius:100px;font-size:11.5px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.top-bar-right{display:flex;align-items:center;gap:18px;font-size:13px;color:rgba(255,255,255,0.48)}
+.top-bar-right a{color:var(--teal-mid);text-decoration:none;font-weight:500}
+.top-bar-right a:hover{text-decoration:underline}
+
+/* ── HERO ── */
+.portal-hero{background:linear-gradient(148deg,#040e1a 0%,#071d30 28%,#0d2d4a 58%,#1e3a5f 85%,#1e4d8c 100%);padding:68px 0 60px;position:relative;overflow:hidden}
+.portal-hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 72% 42%,rgba(147,197,253,0.14) 0%,transparent 55%),
+             radial-gradient(ellipse at 6% 82%,rgba(26,158,117,0.12) 0%,transparent 50%);
+  pointer-events:none}
+/* Building grid texture */
+.portal-hero::after{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(255,255,255,0.014) 80px,rgba(255,255,255,0.014) 81px),
+             repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(255,255,255,0.014) 80px,rgba(255,255,255,0.014) 81px);
+  pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 500px;gap:56px;align-items:start;position:relative;z-index:1}
+
+/* HERO LEFT */
+.hero-logo-lockup{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.hero-flower{height:52px;width:auto;display:block;filter:drop-shadow(0 4px 12px rgba(26,158,117,0.35))}
+.hero-logo-text{display:flex;flex-direction:column;gap:2px}
+.hero-logo-name{font-family:var(--font-display);font-size:1.45rem;color:#fff;line-height:1;letter-spacing:-.01em}
+.hero-logo-tag{font-size:11px;color:rgba(255,255,255,0.48);letter-spacing:.10em;text-transform:uppercase}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(147,197,253,0.14);border:1px solid rgba(147,197,253,0.28);color:var(--cre-mid);padding:5px 14px;border-radius:100px;font-size:12px;font-weight:600;margin-bottom:20px;letter-spacing:.04em}
+.hero-eyebrow::before{content:'';width:7px;height:7px;background:var(--cre-mid);border-radius:50%;flex-shrink:0}
+.hero-text h1{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,3rem);color:#fff;line-height:1.13;margin-bottom:14px;letter-spacing:-.02em}
+.hero-text h1 em{font-style:italic;color:var(--teal-mid)}
+.hero-text p{font-size:16px;color:rgba(255,255,255,0.62);line-height:1.72;margin-bottom:28px;max-width:520px}
+.promise-row{display:flex;flex-direction:column;gap:11px}
+.promise-item{display:flex;align-items:center;gap:13px;font-size:14.5px;color:rgba(255,255,255,0.80)}
+.promise-icon{width:34px;height:34px;background:rgba(147,197,253,0.14);border:1px solid rgba(147,197,253,0.20);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+
+/* ── FORM CARD ── */
+.form-card{background:#fff;border-radius:var(--radius-lg);padding:40px 36px;box-shadow:var(--shadow-lg)}
+.form-card-header{margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.form-card-header h2{font-family:var(--font-display);font-size:1.4rem;color:var(--navy);margin-bottom:6px}
+.form-card-header p{font-size:13.5px;color:var(--text-muted);line-height:1.5}
+/* Step progress bar */
+.form-progress{display:flex;gap:4px;margin-bottom:4px}
+.prog-pip{flex:1;height:3px;border-radius:2px;background:var(--border-mid);transition:background .3s}
+.prog-pip.done{background:var(--teal)}
+.prog-pip.active{background:var(--cre)}
+.prog-label{font-size:11px;color:var(--text-muted);margin-bottom:22px;letter-spacing:.04em}
+
+.section-divider{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cre);margin:22px 0 14px;display:flex;align-items:center;gap:10px}
+.section-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.section-divider .sd-badge{background:var(--cre-light);color:var(--cre);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12.5px;font-weight:600;color:var(--text-mid);margin-bottom:5px}
+.form-label .req{color:#e53e3e;margin-left:2px}
+.form-label .opt{color:var(--text-muted);font-weight:400;font-size:11.5px}
+.form-input{width:100%;padding:11px 14px;border:1.5px solid var(--border-mid);border-radius:8px;font-family:var(--font-body);font-size:13.5px;color:var(--text-dark);background:#fff;outline:none;transition:border-color var(--transition),box-shadow var(--transition);appearance:none;-webkit-appearance:none}
+.form-input:focus{border-color:var(--cre);box-shadow:0 0 0 3px rgba(30,77,140,0.10)}
+.form-input::placeholder{color:var(--text-muted)}
+.select-wrap{position:relative}
+.select-wrap::after{content:"\25be";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:11px;pointer-events:none}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.form-row-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:11px}
+.form-hint{font-size:11.5px;color:var(--text-muted);margin-top:4px;line-height:1.5}
+textarea.form-input{resize:vertical;min-height:78px}
+
+/* ── PROPERTY TYPE CARDS ── */
+.prop-type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}
+.pt-opt input{display:none}
+.pt-opt label{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px;border:1.5px solid var(--border-mid);border-radius:10px;cursor:pointer;font-size:12px;font-weight:500;color:var(--text-muted);text-align:center;transition:border-color var(--transition),background var(--transition);line-height:1.3}
+.pt-opt label .pt-icon{font-size:22px;line-height:1}
+.pt-opt input:checked+label{border-color:var(--cre);background:var(--cre-light);color:var(--navy)}
+
+/* ── COVERAGE CHECKBOXES ── */
+.cov-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.cov-opt input{display:none}
+.cov-opt label{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border:1.5px solid var(--border-mid);border-radius:9px;cursor:pointer;transition:border-color var(--transition),background var(--transition)}
+.cov-opt label:hover{border-color:var(--cre);background:var(--cre-light)}
+.cov-opt input:checked+label{border-color:var(--cre);background:var(--cre-light)}
+.cov-icon{font-size:17px;flex-shrink:0;line-height:1;margin-top:1px}
+.cov-text h5{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.cov-text p{font-size:11.5px;color:var(--text-muted);line-height:1.4}
+
+/* ── PRIORITY CARDS ── */
+.priority-row{display:flex;gap:10px;margin-top:8px}
+.priority-opt{flex:1}
+.priority-opt input{display:none}
+.priority-opt label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:1.5px solid var(--border-mid);border-radius:10px;cursor:pointer;font-size:12.5px;color:var(--text-mid);text-align:center;font-weight:500;transition:border-color var(--transition),background var(--transition)}
+.priority-opt label .popt-icon{font-size:20px;line-height:1}
+.priority-opt input:checked+label{border-color:var(--teal);background:var(--teal-light);color:var(--navy)}
+
+/* ── SUBMIT ── */
+.submit-block{margin-top:26px;padding-top:22px;border-top:1px solid var(--border)}
+.btn-submit-portal{width:100%;padding:16px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--cre-dark) 0%,var(--cre) 100%);color:#fff;font-family:var(--font-body);font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(30,77,140,0.35);transition:opacity var(--transition),transform var(--transition),box-shadow var(--transition);display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-submit-portal:hover{opacity:.92;transform:translateY(-1px);box-shadow:0 8px 28px rgba(30,77,140,0.40)}
+.compliance-note{font-size:11.5px;color:var(--text-muted);margin-top:13px;line-height:1.6;text-align:center}
+
+/* ── SUCCESS ── */
+.success-state{display:none;text-align:center;padding:52px 28px}
+.success-icon{font-size:58px;display:block;margin-bottom:20px;line-height:1}
+.success-state h2{font-family:var(--font-display);font-size:1.9rem;color:var(--navy);margin-bottom:12px}
+.success-state p{font-size:15.5px;color:var(--text-mid);line-height:1.7;max-width:500px;margin:0 auto 26px}
+.success-next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 auto 26px;max-width:660px;text-align:left}
+.sn-card{background:var(--off-white);border-radius:var(--radius);padding:16px}
+.sn-num{width:26px;height:26px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;margin-bottom:9px}
+.sn-card h4{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.sn-card p{font-size:12.5px;color:var(--text-muted);line-height:1.5}
+.success-ref{background:var(--teal-light);border:1px solid rgba(26,158,117,0.20);border-radius:var(--radius);padding:14px 22px;display:inline-block;font-size:13.5px;color:var(--navy);font-weight:500;line-height:1.7}
+.btn-another{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:12px 26px;border-radius:8px;font-size:14px;font-weight:600;margin-top:20px;cursor:pointer;border:none;font-family:var(--font-body);transition:background var(--transition)}
+.btn-another:hover{background:var(--navy-deep)}
+
+/* ── BELOW-FOLD SECTIONS ── */
+.how-section{padding:76px 0;background:#fff;border-top:1px solid var(--border)}
+.section-label{display:inline-block;color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.section-heading{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.4rem);color:var(--navy);line-height:1.15;margin-bottom:12px}
+.section-desc{font-size:15.5px;color:var(--text-mid);max-width:600px;line-height:1.68;margin-bottom:0}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+.how-step{text-align:center}
+.how-num{width:48px;height:48px;background:var(--cre-light);border:2px solid rgba(30,77,140,0.20);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.2rem;color:var(--cre);font-weight:700;margin:0 auto 14px}
+.how-step h3{font-family:var(--font-display);font-size:1.05rem;color:var(--navy);margin-bottom:8px}
+.how-step p{font-size:13.5px;color:var(--text-mid);line-height:1.65}
+
+/* Coverage types we quote */
+.cov-section{padding:76px 0;background:var(--off-white);border-top:1px solid var(--border)}
+.cov-types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.cov-type-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 22px}
+.ctc-badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:100px;margin-bottom:11px}
+.badge-core{background:var(--cre-light);color:var(--cre-dark)}
+.badge-common{background:var(--teal-light);color:var(--teal)}
+.badge-special{background:var(--sky);color:#1d4ed8}
+.cov-type-card h4{font-family:var(--font-display);font-size:1.05rem;color:var(--navy);margin-bottom:8px}
+.cov-type-card p{font-size:13.5px;color:var(--text-mid);line-height:1.65}
+
+/* Benefits */
+.benefits-section{padding:76px 0;background:#fff;border-top:1px solid var(--border)}
+.benefits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.benefit-card{background:var(--off-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 24px}
+.benefit-icon{font-size:28px;margin-bottom:14px;display:block;line-height:1}
+.benefit-card h4{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:7px}
+.benefit-card p{font-size:13.5px;color:var(--text-mid);line-height:1.65}
+
+/* Timing bar */
+.timing-bar{background:var(--navy);padding:36px 0}
+.timing-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08)}
+.timing-cell{background:var(--navy);padding:22px 24px;text-align:center}
+.tc-label{font-size:11.5px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;color:rgba(255,255,255,0.42);margin-bottom:7px}
+.tc-val{font-family:var(--font-display);font-size:1.5rem;color:#fff;line-height:1;margin-bottom:4px}
+.tc-val.highlight{color:var(--teal-mid)}
+.tc-desc{font-size:13px;color:rgba(255,255,255,0.52);line-height:1.5}
+
+/* Contact bar */
+.contact-bar{background:linear-gradient(135deg,var(--navy-deep),#0d2d4a);padding:44px 0}
+.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.contact-bar h3{font-family:var(--font-display);font-size:1.3rem;color:#fff;margin-bottom:6px}
+.contact-bar p{font-size:15px;color:rgba(255,255,255,0.58)}
+.contact-methods{display:flex;gap:14px;flex-wrap:wrap}
+.contact-method{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:13px 20px;text-decoration:none;color:#fff;font-size:14px;font-weight:500;transition:background var(--transition)}
+.contact-method:hover{background:rgba(26,158,117,0.25)}
+
+/* FAQ */
+.faq-section{padding:76px 0;background:var(--off-white);border-top:1px solid var(--border)}
+.faq-list{margin-top:44px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-size:15px;font-weight:500;color:var(--navy);cursor:pointer;gap:14px;transition:color var(--transition)}
+.faq-q:hover{color:var(--cre)}
+.faq-arrow{color:var(--text-muted);font-size:16px;flex-shrink:0;transition:transform var(--transition);line-height:1}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 0 20px;font-size:14.5px;color:var(--text-mid);line-height:1.7}
+.faq-item.open .faq-a{display:block}
+
+/* FOOTER */
+.portal-footer{background:var(--navy-deep);padding:32px 0}
+.portal-footer-inner{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo-wrap{display:flex;align-items:center;gap:10px}
+.footer-flower{height:28px;width:auto;filter:brightness(0) invert(1);opacity:.55}
+.footer-brand-name{font-family:var(--font-display);font-size:14px;color:rgba(255,255,255,0.45)}
+.portal-footer-inner p{font-size:12px;color:rgba(255,255,255,0.28)}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font-size:12.5px;color:rgba(255,255,255,0.38);text-decoration:none}
+.footer-links a:hover{color:var(--teal-mid)}
+
+/* RESPONSIVE */
+@media(max-width:1020px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .cov-types-grid,.benefits-grid{grid-template-columns:1fr 1fr}
+  .timing-inner{grid-template-columns:1fr}
+  .timing-cell{border-bottom:1px solid rgba(255,255,255,0.07)}
+}
+@media(max-width:700px){
+  .form-row-2,.form-row-3,.form-row-4{grid-template-columns:1fr}
+  .prop-type-grid{grid-template-columns:repeat(3,1fr)}
+  .cov-grid{grid-template-columns:1fr}
+  .priority-row{flex-wrap:wrap}
+  .priority-opt{min-width:calc(50% - 5px)}
+  .how-grid,.cov-types-grid,.benefits-grid{grid-template-columns:1fr}
+  .success-next{grid-template-columns:1fr}
+  .contact-inner{flex-direction:column;align-items:flex-start}
+  .top-bar{padding:0 16px}
+  .top-bar-right{display:none}
+  .form-card{padding:26px 18px}
+  .portal-hero{padding:48px 0 44px}
+}
+@media(max-width:480px){
+  .prop-type-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<div class="top-bar">
+  <a href="index.html" class="tb-logo-wrap">
+    <img src="Hue_Flower_Logo_Transparent.png" alt="" class="tb-flower"/>
+    <div class="tb-wordmark">
+      <span class="tb-wordmark-top">Hue Insurance</span>
+      <span class="tb-wordmark-sub">Commercial &middot; DMV</span>
+    </div>
+  </a>
+  <span class="top-bar-badge">&#127963;&#65039; CRE Insurance Portal</span>
+  <div class="top-bar-right">
+    <a href="tel:7035343683">(703) 534&#8209;3683</a>
+    <a href="mailto:commercial@hueinsurance.com">commercial@hueinsurance.com</a>
+    <a href="index.html">&#8592; Main Site</a>
+  </div>
+</div>
+
+<!-- ── PORTAL HERO + FORM ── -->
+<section class="portal-hero">
+<div class="container"><div class="hero-inner">
+
+  <!-- LEFT: VALUE COPY -->
+  <div class="hero-text">
+    <div class="hero-logo-lockup">
+      <img src="Hue_Flower_Logo_Transparent.png" alt="Hue Insurance" class="hero-flower"/>
+      <div class="hero-logo-text">
+        <span class="hero-logo-name">Hue Insurance</span>
+        <span class="hero-logo-tag">Commercial &middot; DMV Since 1996</span>
+      </div>
+    </div>
+    <div class="hero-eyebrow">Commercial Real Estate &mdash; DC, Maryland &amp; Virginia</div>
+    <h1>Commercial property quotes <em>ready for your closing</em></h1>
+    <p>Submit your property details and lender requirements in one form. We turn around bindable coverage options same business day &mdash; with mortgagee clauses, Dec pages, and binders formatted exactly how your underwriter needs them.</p>
+    <div class="promise-row">
+      <div class="promise-item"><div class="promise-icon">&#9889;</div><strong>Same-day quotes</strong> on submissions received before 4 pm ET</div>
+      <div class="promise-item"><div class="promise-icon">&#127963;&#65039;</div> All CRE property types &mdash; office, retail, industrial, multi-family, mixed-use</div>
+      <div class="promise-item"><div class="promise-icon">&#128196;</div> Binders and Dec pages formatted for lender and title requirements</div>
+      <div class="promise-item"><div class="promise-icon">&#127795;</div> Independent agency &mdash; we shop specialty and admitted CRE markets</div>
+      <div class="promise-item"><div class="promise-icon">&#128101;</div> Direct line to a CRE advisor &mdash; no call centers, no runaround</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: THE FORM -->
+  <div class="form-card" id="mainFormCard">
+    <div class="form-card-header">
+      <h2>Commercial Property Quote Request</h2>
+      <p>Complete the form below. The more detail you provide, the faster and more accurate our quote. Required fields are marked with *</p>
+    </div>
+
+    <div class="form-progress" id="formProgress">
+      <div class="prog-pip active" id="pp1"></div>
+      <div class="prog-pip" id="pp2"></div>
+      <div class="prog-pip" id="pp3"></div>
+      <div class="prog-pip" id="pp4"></div>
+      <div class="prog-pip" id="pp5"></div>
+      <div class="prog-pip" id="pp6"></div>
+    </div>
+    <p class="prog-label" id="progLabel">Section 1 of 6 &mdash; Broker / Lender Info</p>
+
+    <form id="creForm" onsubmit="handleSubmit(event)" novalidate>
+      <input type="hidden" name="source" value="CRE Insurance Portal &mdash; Quote Request"/>
+
+      <!-- SECTION 1: SUBMITTER INFO -->
+      <div class="section-divider"><span class="sd-badge">1</span>Submitting Party &mdash; Broker or Lender</div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Your Name<span class="req">*</span></label><input type="text" name="sub_name" class="form-input" required placeholder="First &amp; last name" oninput="updateProgress()"/></div>
+        <div class="form-group"><label class="form-label">Your Email<span class="req">*</span></label><input type="email" name="sub_email" class="form-input" required placeholder="you@firm.com"/></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Your Phone<span class="req">*</span></label><input type="tel" name="sub_phone" class="form-input" required placeholder="(703) 000-0000"/></div>
+        <div class="form-group"><label class="form-label">Your Role<span class="req">*</span></label>
+          <div class="select-wrap"><select name="sub_role" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>Commercial Real Estate Broker</option>
+            <option>Commercial Mortgage Lender</option>
+            <option>Commercial Mortgage Broker</option>
+            <option>Title Agent / Settlement Attorney</option>
+            <option>Property Owner / Buyer</option>
+            <option>Asset Manager</option>
+            <option>Other</option>
+          </select></div>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Firm / Company Name<span class="req">*</span></label><input type="text" name="sub_firm" class="form-input" required placeholder="Your firm name"/></div>
+        <div class="form-group"><label class="form-label">NMLS or License # <span class="opt">(if applicable)</span></label><input type="text" name="sub_license" class="form-input" placeholder="e.g. NMLS-123456"/></div>
+      </div>
+
+      <!-- SECTION 2: PROPERTY OWNER / INSURED -->
+      <div class="section-divider"><span class="sd-badge">2</span>Property Owner &mdash; Named Insured</div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Legal Entity Name (Insured)<span class="req">*</span></label><input type="text" name="ins_name" class="form-input" required placeholder="e.g. Oak Street Properties LLC"/><p class="form-hint">Name that will appear as Named Insured on the policy.</p></div>
+        <div class="form-group"><label class="form-label">Entity Type<span class="req">*</span></label>
+          <div class="select-wrap"><select name="ins_entity" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>LLC</option><option>Corporation (C or S)</option>
+            <option>Partnership (LP / LLP)</option><option>Sole Proprietor / Individual</option>
+            <option>Trust</option><option>REIT</option><option>Other</option>
+          </select></div>
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label">Contact Name<span class="req">*</span></label><input type="text" name="ins_contact" class="form-input" required placeholder="Primary contact"/></div>
+        <div class="form-group"><label class="form-label">Contact Phone<span class="req">*</span></label><input type="tel" name="ins_phone" class="form-input" required placeholder="(703) 000-0000"/></div>
+        <div class="form-group"><label class="form-label">Contact Email<span class="req">*</span></label><input type="email" name="ins_email" class="form-input" required placeholder="owner@entity.com"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">Mailing Address of Insured<span class="req">*</span></label><input type="text" name="ins_addr" class="form-input" required placeholder="123 Main Street, McLean, VA 22101"/></div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Years in Business / Experience <span class="opt">(if known)</span></label>
+          <div class="select-wrap"><select name="ins_exp" class="form-input">
+            <option value="">Select&hellip;</option>
+            <option>New entity / first CRE purchase</option>
+            <option>1&ndash;3 years</option><option>3&ndash;10 years</option>
+            <option>10&ndash;25 years</option><option>25+ years</option>
+          </select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Current insurance carrier <span class="opt">(if any)</span></label><input type="text" name="ins_carrier" class="form-input" placeholder="e.g. Travelers, Hartford, or &ldquo;None&rdquo;"/></div>
+      </div>
+
+      <!-- SECTION 3: PROPERTY DETAILS -->
+      <div class="section-divider"><span class="sd-badge">3</span>Property Details</div>
+
+      <div class="form-group"><label class="form-label">Property Type<span class="req">*</span></label>
+        <div class="prop-type-grid">
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt1" value="office" required/><label for="pt1"><span class="pt-icon">&#127970;</span>Office</label></div>
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt2" value="retail"/><label for="pt2"><span class="pt-icon">&#127977;</span>Retail / Strip</label></div>
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt3" value="industrial"/><label for="pt3"><span class="pt-icon">&#127981;</span>Industrial / Warehouse</label></div>
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt4" value="multifamily"/><label for="pt4"><span class="pt-icon">&#127968;</span>Multifamily 5+ Units</label></div>
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt5" value="mixed"/><label for="pt5"><span class="pt-icon">&#127963;&#65039;</span>Mixed-Use</label></div>
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt6" value="hotel"/><label for="pt6"><span class="pt-icon">&#127956;</span>Hotel / Hospitality</label></div>
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt7" value="medical"/><label for="pt7"><span class="pt-icon">&#127973;</span>Medical / MOB</label></div>
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt8" value="land"/><label for="pt8"><span class="pt-icon">&#127790;</span>Vacant Land</label></div>
+          <div class="pt-opt"><input type="radio" name="prop_type" id="pt9" value="other"/><label for="pt9"><span class="pt-icon">&#128203;</span>Other / Special</label></div>
+        </div>
+      </div>
+
+      <div class="form-group"><label class="form-label">Property Address(es)<span class="req">*</span></label>
+        <textarea name="prop_addr" class="form-input" rows="2" required placeholder="Full street address, city, state, ZIP&#10;For multiple properties, list each on a new line"></textarea>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label">State<span class="req">*</span></label>
+          <div class="select-wrap"><select name="prop_state" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>Virginia</option><option>Maryland</option><option>Washington DC</option>
+            <option>Multiple &mdash; see address</option>
+          </select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Year Built<span class="req">*</span></label><input type="text" name="prop_year" class="form-input" required placeholder="e.g. 1987"/></div>
+        <div class="form-group"><label class="form-label">Total Square Footage<span class="req">*</span></label><input type="text" name="prop_sqft" class="form-input" required placeholder="e.g. 24,000 SF"/></div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label">Number of Stories</label><input type="text" name="prop_stories" class="form-input" placeholder="e.g. 4"/></div>
+        <div class="form-group"><label class="form-label">Number of Buildings</label><input type="text" name="prop_bldgs" class="form-input" placeholder="e.g. 1"/></div>
+        <div class="form-group"><label class="form-label">Number of Units <span class="opt">(if multifamily)</span></label><input type="text" name="prop_units" class="form-input" placeholder="e.g. 48"/></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Construction Type<span class="req">*</span></label>
+          <div class="select-wrap"><select name="prop_const" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>Frame (wood)</option><option>Joisted Masonry</option>
+            <option>Non-Combustible (steel / metal)</option><option>Masonry Non-Combustible</option>
+            <option>Modified Fire Resistive</option><option>Fire Resistive</option>
+            <option>Not sure &mdash; please advise</option>
+          </select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Roof Type &amp; Year Last Replaced <span class="opt">(if known)</span></label>
+          <input type="text" name="prop_roof" class="form-input" placeholder="e.g. TPO flat, replaced 2019 / Asphalt shingle, original"/></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Occupancy Status<span class="req">*</span></label>
+          <div class="select-wrap"><select name="prop_occ" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>Fully occupied / stabilized</option>
+            <option>Partially occupied (under 80%)</option>
+            <option>Vacant &mdash; being purchased as-is</option>
+            <option>Vacant &mdash; renovation planned</option>
+            <option>Owner-occupied (all or partly)</option>
+          </select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Primary Tenant / Use <span class="opt">(brief description)</span></label>
+          <input type="text" name="prop_tenant" class="form-input" placeholder="e.g. Medical office, NNN retail, self-storage, apartments"/></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Any recent renovations or improvements?</label>
+          <div class="select-wrap"><select name="prop_reno" class="form-input">
+            <option value="">Select&hellip;</option>
+            <option>No</option>
+            <option>Yes &mdash; cosmetic / minor (under $100k)</option>
+            <option>Yes &mdash; significant (over $100k)</option>
+            <option>Major rehab / gut renovation in progress or planned</option>
+          </select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Any prior losses in the past 5 years?<span class="req">*</span></label>
+          <div class="select-wrap"><select name="prop_losses" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>No known losses</option>
+            <option>Yes &mdash; 1 loss (details in notes)</option>
+            <option>Yes &mdash; 2 or more losses</option>
+            <option>Unknown</option>
+          </select></div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Any special features, risks, or known issues? <span class="opt">(optional but important)</span></label>
+        <textarea name="prop_special" class="form-input" placeholder="e.g. Sprinkler system (wet/dry), elevator, loading docks, underground parking, storage tanks, environmental history, flat roof with ponding issues, located in FEMA flood zone, asbestos / lead paint disclosures, prior fire or water damage&hellip;"></textarea>
+      </div>
+
+      <!-- SECTION 4: TRANSACTION & VALUATION -->
+      <div class="section-divider"><span class="sd-badge">4</span>Transaction &amp; Valuation</div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Transaction Type<span class="req">*</span></label>
+          <div class="select-wrap"><select name="txn_type" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>Purchase &mdash; financing with lender</option>
+            <option>Purchase &mdash; all cash</option>
+            <option>Refinance &mdash; existing property</option>
+            <option>1031 Exchange</option>
+            <option>Portfolio transaction (multiple properties)</option>
+            <option>Existing policy renewal</option>
+            <option>New coverage on already-owned property</option>
+          </select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Estimated Closing / Effective Date<span class="req">*</span></label>
+          <input type="date" name="txn_closing" class="form-input" required/>
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label">Purchase Price / Appraised Value<span class="req">*</span></label><input type="text" name="txn_price" class="form-input" required placeholder="e.g. $4,250,000"/></div>
+        <div class="form-group"><label class="form-label">Loan Amount<span class="req">*</span></label><input type="text" name="txn_loan" class="form-input" required placeholder="e.g. $3,000,000"/></div>
+        <div class="form-group"><label class="form-label">Requested Building Replacement Cost <span class="opt">(if known)</span></label><input type="text" name="txn_rc" class="form-input" placeholder="e.g. $3,800,000 or &ldquo;TBD&rdquo;"/><p class="form-hint">We can help estimate RC value if needed.</p></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Annual Gross Revenue / Rent Roll <span class="opt">(if available)</span></label><input type="text" name="txn_revenue" class="form-input" placeholder="e.g. $420,000/yr or &ldquo;Rent roll available&rdquo;"/><p class="form-hint">Used to quote Business Income / Rental Income coverage.</p></div>
+        <div class="form-group"><label class="form-label">Does the insured need Business Income / Rental Income coverage?<span class="req">*</span></label>
+          <div class="select-wrap"><select name="txn_bi" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>Yes &mdash; include rental income loss coverage</option>
+            <option>No &mdash; property coverage only</option>
+            <option>Not sure &mdash; please advise</option>
+          </select></div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: LENDER / MORTGAGEE REQUIREMENTS -->
+      <div class="section-divider"><span class="sd-badge">5</span>Lender &amp; Mortgagee Requirements</div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Lender / Mortgagee Legal Name<span class="req">*</span></label>
+          <input type="text" name="lndr_name" class="form-input" required placeholder="Exact legal name for mortgagee clause"/>
+          <p class="form-hint">Exactly as it must appear on the Dec page and binder. Wrong entity name = delayed closing.</p>
+        </div>
+        <div class="form-group"><label class="form-label">Lender Address (ISAOA/ATIMA)<span class="req">*</span></label>
+          <input type="text" name="lndr_addr" class="form-input" required placeholder="Full address or ISAOA standard clause"/></div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label">Lender&#8217;s Min Building Coverage<span class="req">*</span></label>
+          <input type="text" name="lndr_min_bldg" class="form-input" required placeholder="e.g. 100% replacement cost or $3M"/></div>
+        <div class="form-group"><label class="form-label">Max Deductible Allowed</label>
+          <input type="text" name="lndr_max_ded" class="form-input" placeholder="e.g. $25,000 or &ldquo;None specified&rdquo;"/></div>
+        <div class="form-group"><label class="form-label">Lender Requires Agreed Value? <span class="opt">(some do)</span></label>
+          <div class="select-wrap"><select name="lndr_av" class="form-input">
+            <option value="">Select&hellip;</option>
+            <option>Not specified</option><option>Yes &mdash; agreed value required</option>
+            <option>No &mdash; replacement cost is fine</option>
+          </select></div>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group"><label class="form-label">Flood Insurance Required?<span class="req">*</span></label>
+          <div class="select-wrap"><select name="lndr_flood" class="form-input" required>
+            <option value="">Select&hellip;</option>
+            <option>Yes &mdash; FEMA flood zone confirmed</option>
+            <option>No &mdash; confirmed not in flood zone</option>
+            <option>Not yet determined &mdash; please check FEMA map</option>
+          </select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Lender Requires Earthquake Coverage? <span class="opt">(rare but exists)</span></label>
+          <div class="select-wrap"><select name="lndr_eq" class="form-input">
+            <option value="">Select&hellip;</option>
+            <option>Not required</option><option>Yes &mdash; required by lender</option>
+            <option>Not specified &mdash; please advise</option>
+          </select></div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Any other specific lender insurance requirements? <span class="opt">(paste from commitment letter if available)</span></label>
+        <textarea name="lndr_other" class="form-input" placeholder="e.g. &ldquo;Policy must include Equipment Breakdown endorsement. Boiler &amp; Machinery required. Loss payable clause in favor of lender. 30-day notice of cancellation required.&rdquo;"></textarea>
+      </div>
+
+      <!-- SECTION 6: COVERAGE NEEDS + TIMING -->
+      <div class="section-divider"><span class="sd-badge">6</span>Coverage Needs &amp; Urgency</div>
+
+      <div class="form-group">
+        <label class="form-label">Coverage types needed <span class="opt">(select all that apply &mdash; we&#8217;ll advise on what&#8217;s right)</span></label>
+        <div class="cov-grid">
+          <div class="cov-opt"><input type="checkbox" id="cov1" checked/><label for="cov1"><span class="cov-icon">&#127963;&#65039;</span><div class="cov-text"><h5>Commercial Property (Building)</h5><p>Core coverage required by virtually all lenders</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov2"/><label for="cov2"><span class="cov-icon">&#128737;&#65039;</span><div class="cov-text"><h5>General Liability</h5><p>Slip &amp; fall, premises liability, tenant injury</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov3"/><label for="cov3"><span class="cov-icon">&#128181;</span><div class="cov-text"><h5>Business Income / Rental Income Loss</h5><p>Lost rent during covered repair period</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov4"/><label for="cov4"><span class="cov-icon">&#128200;</span><div class="cov-text"><h5>Equipment Breakdown</h5><p>HVAC, boiler, elevator, electrical failure</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov5"/><label for="cov5"><span class="cov-icon">&#127754;</span><div class="cov-text"><h5>Flood Insurance (NFIP or Private)</h5><p>Required in FEMA flood zones &mdash; also available outside</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov6"/><label for="cov6"><span class="cov-icon">&#128663;</span><div class="cov-text"><h5>Umbrella / Excess Liability</h5><p>Higher limits over GL &mdash; often lender-required</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov7"/><label for="cov7"><span class="cov-icon">&#128101;</span><div class="cov-text"><h5>Workers&#8217; Comp <span style="font-weight:400">(if employees)</span></h5><p>Required in VA, MD &amp; DC once employees are on-site</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov8"/><label for="cov8"><span class="cov-icon">&#127981;</span><div class="cov-text"><h5>Builders Risk <span style="font-weight:400">(if renovation)</span></h5><p>For properties undergoing construction or major rehab</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov9"/><label for="cov9"><span class="cov-icon">&#128202;</span><div class="cov-text"><h5>Environmental / Pollution Liability</h5><p>For industrial, dry cleaner, or contaminated sites</p></div></label></div>
+          <div class="cov-opt"><input type="checkbox" id="cov10"/><label for="cov10"><span class="cov-icon">&#127866;</span><div class="cov-text"><h5>Liquor Liability <span style="font-weight:400">(restaurant / bar tenants)</span></h5><p>Required when tenants serve alcohol on premises</p></div></label></div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:6px">
+        <label class="form-label">How urgent is this request?<span class="req">*</span></label>
+        <div class="priority-row">
+          <div class="priority-opt"><input type="radio" name="urgency" id="u1" value="standard" checked/><label for="u1"><span class="popt-icon">&#128338;</span>Standard<br/><span style="font-size:11px;font-weight:400">3+ business days</span></label></div>
+          <div class="priority-opt"><input type="radio" name="urgency" id="u2" value="expedited"/><label for="u2"><span class="popt-icon">&#9889;</span>Expedited<br/><span style="font-size:11px;font-weight:400">1&ndash;2 days</span></label></div>
+          <div class="priority-opt"><input type="radio" name="urgency" id="u3" value="closing-this-week"/><label for="u3"><span class="popt-icon">&#128680;</span>Closing Soon<br/><span style="font-size:11px;font-weight:400">This week</span></label></div>
+          <div class="priority-opt"><input type="radio" name="urgency" id="u4" value="same-day"/><label for="u4"><span class="popt-icon">&#128293;</span>Same Day<br/><span style="font-size:11px;font-weight:400">Call me now</span></label></div>
+        </div>
+        <p class="form-hint" style="margin-top:8px">&ldquo;Same Day&rdquo; triggers an immediate callback. Please make sure your phone is available.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Documents available to attach / upload <span class="opt">(greatly speeds up quoting)</span></label>
+        <div class="select-wrap"><select name="docs_available" class="form-input">
+          <option value="">Select&hellip;</option>
+          <option>I can email these after submitting</option>
+          <option>Appraisal / property report available</option>
+          <option>Current insurance Dec page available</option>
+          <option>Loan commitment letter available</option>
+          <option>Loss runs (5-year) available</option>
+          <option>Multiple documents available</option>
+          <option>No documents yet</option>
+        </select></div>
+        <p class="form-hint">Email any available documents to <strong>commercial@hueinsurance.com</strong> with your business name in the subject line. Appraisals, loss runs, current Dec pages, and loan commitments all help us turn around accurate quotes faster.</p>
+      </div>
+
+      <div class="form-group"><label class="form-label">Additional Notes <span class="opt">(optional)</span></label>
+        <textarea name="notes" class="form-input" placeholder="Anything else that would help us quote accurately &mdash; complex tenancy situation, DSCR loan nuances, specialized property type, coverage history, multiple properties in a portfolio, prior declinations, or anything the underwriter should know before we approach markets&hellip;"></textarea>
+      </div>
+
+      <div class="submit-block">
+        <button type="submit" class="btn-submit-portal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+          Submit Commercial Property Quote Request
+        </button>
+        <p class="compliance-note">By submitting you confirm you are authorized to share this information for the purpose of obtaining a commercial property insurance quote. This submission does not bind coverage or guarantee a specific rate. Actual coverage and pricing are subject to underwriting and carrier approval.</p>
+      </div>
+    </form>
+
+    <!-- SUCCESS STATE -->
+    <div class="success-state" id="successState">
+      <span class="success-icon">&#9989;</span>
+      <h2>Quote request received &mdash; we&#8217;re on it</h2>
+      <p>A licensed commercial property advisor will reach out to <strong id="successName">you</strong> within the timeframe you selected. For Same Day requests, expect a call within the hour.</p>
+      <div class="success-next">
+        <div class="sn-card"><div class="sn-num">1</div><h4>We review your submission</h4><p>Our CRE team reviews the property details and lender requirements and identifies the best markets to approach.</p></div>
+        <div class="sn-card"><div class="sn-num">2</div><h4>We quote eligible markets</h4><p>We approach admitted and specialty CRE carriers for the best coverage that meets your lender&rsquo;s requirements.</p></div>
+        <div class="sn-card"><div class="sn-num">3</div><h4>Bindable quote delivered</h4><p>You receive a bindable quote with coverage options, a Dec page preview, and mortgagee clause formatted for closing.</p></div>
+      </div>
+      <div class="success-ref">
+        &#128338;&nbsp; Expected response: <strong id="expectedTime">within 1 business day</strong><br/>
+        <span style="font-size:12.5px;color:var(--text-muted)">A confirmation has been logged. Email <a href="mailto:commercial@hueinsurance.com" style="color:var(--teal)">commercial@hueinsurance.com</a> with any documents.</span>
+      </div>
+      <br/>
+      <button class="btn-another" onclick="resetForm()">Submit Another Request</button>
+    </div>
+  </div><!-- /form-card -->
+
+</div></div>
+</section>
+
+<!-- ── TIMING PROMISE BAR ── -->
+<div class="timing-bar">
+<div class="container"><div class="timing-inner">
+  <div class="timing-cell"><div class="tc-label">Standard quotes</div><div class="tc-val highlight">1&ndash;2 days</div><div class="tc-desc">Turnaround on well-documented submissions</div></div>
+  <div class="timing-cell"><div class="tc-label">Same-day rush</div><div class="tc-val highlight">Same day</div><div class="tc-desc">Bindable indication for closings happening this week</div></div>
+  <div class="timing-cell"><div class="tc-label">Binder &amp; Dec page</div><div class="tc-val">Prompt</div><div class="tc-desc">Issued immediately on bind &mdash; formatted for your lender</div></div>
+</div></div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-section">
+<div class="container">
+  <p class="section-label">The Process</p>
+  <h2 class="section-heading">What happens after you submit</h2>
+  <p class="section-desc">We handle every step of the insurance side so your deal keeps moving.</p>
+  <div class="how-grid">
+    <div class="how-step"><div class="how-num">1</div><h3>We review the submission</h3><p>Our CRE team reviews your property details, lender requirements, and any attached documents. We identify the right markets before approaching anyone.</p></div>
+    <div class="how-step"><div class="how-num">2</div><h3>We approach CRE markets</h3><p>As an independent agency, we shop admitted and specialty carriers for coverage that meets your lender&rsquo;s requirements at the best available terms.</p></div>
+    <div class="how-step"><div class="how-num">3</div><h3>You receive a bindable quote</h3><p>We deliver a clear quote with coverage breakdown, exclusions to know about, and a comparison of options &mdash; no jargon, no surprises.</p></div>
+    <div class="how-step"><div class="how-num">4</div><h3>Binder issued for closing</h3><p>On bind, we issue the binder and Dec page immediately &mdash; with the correct mortgagee clause, loss payee, and all lender-required endorsements.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ── COVERAGE TYPES ── -->
+<section class="cov-section">
+<div class="container">
+  <p class="section-label">Coverage We Quote</p>
+  <h2 class="section-heading">What CRE properties typically need &mdash; and what lenders often require</h2>
+  <p class="section-desc">Coverage requirements vary by property type, lender, and loan structure. We advise on the right combination for every deal.</p>
+  <div class="cov-types-grid">
+    <div class="cov-type-card"><span class="ctc-badge badge-core">Every deal</span><h4>Commercial Property (Building)</h4><p>Covers the physical structure against fire, storm, vandalism, and other perils. Replacement cost vs. actual cash value matters significantly for lender compliance &mdash; we get this right on the first attempt.</p></div>
+    <div class="cov-type-card"><span class="ctc-badge badge-core">Almost always</span><h4>General Liability</h4><p>Covers bodily injury and property damage claims on the premises. Nearly every commercial lender requires GL alongside property coverage. We bundle these efficiently to reduce cost.</p></div>
+    <div class="cov-type-card"><span class="ctc-badge badge-core">Income-producing properties</span><h4>Business Income / Rental Income Loss</h4><p>If a covered loss forces tenants out, this coverage replaces lost rent during the repair period. Critical for properties where debt service depends on rental income.</p></div>
+    <div class="cov-type-card"><span class="ctc-badge badge-common">Most commercial</span><h4>Equipment Breakdown</h4><p>Covers mechanical and electrical failures &mdash; HVAC systems, boilers, elevators, and electrical panels. Standard property policies exclude internal breakdown. Many lenders require it specifically.</p></div>
+    <div class="cov-type-card"><span class="ctc-badge badge-common">Flood zones</span><h4>Flood Insurance (NFIP / Private)</h4><p>Federally required in FEMA Special Flood Hazard Areas. Private flood markets are now competitive and often provide broader coverage at lower cost than NFIP. We quote both.</p></div>
+    <div class="cov-type-card"><span class="ctc-badge badge-common">Higher-value assets</span><h4>Umbrella / Excess Liability</h4><p>Extends your GL limits above the base policy. Often required by lenders for larger loans or higher-risk property types. We structure the right limit based on your loan amount and asset value.</p></div>
+    <div class="cov-type-card"><span class="ctc-badge badge-special">Renovation / construction</span><h4>Builders Risk</h4><p>Protects buildings and materials during construction, renovation, or major rehab. Required by lenders on construction loans and value-add deals. Covers in-progress work that standard property policies exclude.</p></div>
+    <div class="cov-type-card"><span class="ctc-badge badge-special">Industrial / contaminated</span><h4>Environmental / Pollution Liability</h4><p>For properties with environmental exposure &mdash; former industrial use, dry cleaners, gas stations, or underground storage tanks. Some lenders require pollution liability on specific property types.</p></div>
+    <div class="cov-type-card"><span class="ctc-badge badge-special">Mixed-use / restaurant tenants</span><h4>Liquor Liability &amp; Specialty</h4><p>Mixed-use properties with restaurant or bar tenants may require liquor liability on the landlord&rsquo;s policy or from tenants directly. We identify and structure these requirements clearly.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ── WHY BROKERS CHOOSE HUE ── -->
+<section class="benefits-section">
+<div class="container">
+  <p class="section-label">Why CRE Professionals Choose Hue</p>
+  <h2 class="section-heading">Built for the speed and precision that closings demand</h2>
+  <div class="benefits-grid">
+    <div class="benefit-card"><span class="benefit-icon">&#127963;&#65039;</span><h4>Specialists in DMV commercial property</h4><p>Virginia, Maryland, and DC each have distinct market conditions, carrier appetites, and lender expectations. We know all three and have carrier relationships built for each.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">&#127760;</span><h4>Access to admitted and specialty markets</h4><p>We work with both standard admitted carriers and E&amp;S markets for complex, vacant, or distressed properties that standard carriers won&rsquo;t touch. One submission, multiple markets.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">&#128196;</span><h4>Lender-ready documentation every time</h4><p>Binders, Dec pages, and endorsements formatted exactly as your lender specified. Mortgagee clauses, loss payee language, and notice requirements &mdash; correct on the first issuance.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">&#9889;</span><h4>Same-day response for time-sensitive deals</h4><p>Commercial closings don&rsquo;t wait. Submit before 4 pm and hear from us the same day. Rush and same-day requests get immediate attention &mdash; not a callback the next week.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">&#128101;</span><h4>Direct advisor access &mdash; no call centers</h4><p>You speak with a licensed commercial advisor who knows your deal &mdash; not a phone bank. Questions answered in minutes, not days. We understand what&rsquo;s at stake when a closing is on the line.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">&#128201;</span><h4>Portfolio relationships built over time</h4><p>Many of our CRE clients add properties over time. We keep track of your portfolio structure and make each subsequent deal faster and easier than the last.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ── CONTACT BAR ── -->
+<div class="contact-bar">
+<div class="container"><div class="contact-inner">
+  <div>
+    <h3>Closing this week? Call us directly.</h3>
+    <p>For time-sensitive closings or complex properties &mdash; don&rsquo;t wait for a form. Call or email now.</p>
+  </div>
+  <div class="contact-methods">
+    <a href="tel:7035343683" class="contact-method">&#128222; (703) 534&#8209;3683</a>
+    <a href="mailto:commercial@hueinsurance.com" class="contact-method">&#9993;&#65039; commercial@hueinsurance.com</a>
+  </div>
+</div></div>
+</div>
+
+<!-- ── FAQ ── -->
+<section class="faq-section">
+<div class="container-narrow">
+  <p class="section-label">CRE Insurance FAQ</p>
+  <h2 class="section-heading">Common questions from brokers and lenders</h2>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What information do you need to provide an accurate commercial property quote?<span class="faq-arrow">&#9662;</span></div>
+      <div class="faq-a">At minimum: property address, square footage, construction type, year built, occupancy type, purchase price or appraised value, loan amount, and the lender&rsquo;s mortgagee clause. The more detail you provide &mdash; prior loss history, tenant mix, recent renovations, current Dec page &mdash; the faster and more accurate the quote. Appraisals and loss runs are especially helpful for larger or more complex properties.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How quickly can you turn around a bindable quote for a closing?<span class="faq-arrow">&#9662;</span></div>
+      <div class="faq-a">For well-documented standard commercial properties (office, retail, industrial, multifamily) we can turn around a bindable indication same day or next business day on submissions received before 4 pm ET. Complex, vacant, distressed, or specialty properties may take 2&ndash;3 days depending on market response. For closings happening this week, select &ldquo;Same Day&rdquo; urgency and we&rsquo;ll prioritize immediately.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can you handle vacant or distressed commercial properties?<span class="faq-arrow">&#9662;</span></div>
+      <div class="faq-a">Yes. Vacant and distressed properties require non-standard (E&amp;S) markets, which we have access to. These properties are harder to place and cost more to insure, but we can find coverage. Key factors for vacant commercial property include: how long it&rsquo;s been vacant, the reason for vacancy, security measures in place, prior loss history, and what the planned use is after purchase.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What does &ldquo;replacement cost&rdquo; mean for commercial property and why does it matter for lenders?<span class="faq-arrow">&#9662;</span></div>
+      <div class="faq-a">Replacement cost (RC) is the cost to rebuild the structure at today&rsquo;s material and labor prices &mdash; not the purchase price, appraised value, or loan amount. Most lenders require coverage at 100% RC to protect their collateral. Underinsured commercial property is one of the most common lender compliance issues we see. We can help estimate RC value if you don&rsquo;t have an appraisal yet.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do you handle DSCR loans and bridge loans with non-traditional lender requirements?<span class="faq-arrow">&#9662;</span></div>
+      <div class="faq-a">Yes. DSCR, bridge, hard money, and private lenders often have non-standard or more detailed insurance requirements than conventional lenders. We work with these regularly and know how to structure coverage that satisfies varied lender requirements &mdash; including specific deductible limits, agreed value, additional endorsements, and documentation formats.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can you cover properties with prior losses, environmental issues, or older construction?<span class="faq-arrow">&#9662;</span></div>
+      <div class="faq-a">Often yes, though these require E&amp;S placement and will be priced accordingly. Prior losses don&rsquo;t automatically disqualify a property, but they affect market options and pricing. Environmental history, asbestos, lead paint, and older construction (pre-1980) are all ratable with the right markets. Disclose these upfront &mdash; surprises after binding are far more costly.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is this portal available for properties outside Virginia, Maryland, and DC?<span class="faq-arrow">&#9662;</span></div>
+      <div class="faq-a">Our primary market and deepest carrier relationships are in the DMV. For properties in nearby states like Pennsylvania, Delaware, or North Carolina, call us directly and we&rsquo;ll let you know if we can help or refer you to a specialist. Our portal is optimized for VA, MD, and DC transactions.</div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ── FOOTER ── -->
+<div class="portal-footer">
+<div class="portal-footer-inner">
+  <div class="footer-logo-wrap">
+    <img src="Hue_Flower_Logo_Transparent.png" alt="Hue Insurance" class="footer-flower"/>
+    <span class="footer-brand-name">Hue Insurance</span>
+  </div>
+  <p>&#169; 2026 Hue Insurance &nbsp;|&nbsp; 6521 Arlington Blvd Suite 207, Falls Church, VA 22042</p>
+  <div class="footer-links">
+    <a href="index.html">Business Insurance</a>
+    <a href="lender-portal.html">Lender Portal</a>
+    <a href="coi-portal.html">COI Portal</a>
+    <a href="https://www.hueinsurance.com/copyrights-and-privacy-statement/">Privacy</a>
+  </div>
+</div>
+</div>
+
+<script>
+// ── PROGRESS BAR ────────────────────────────────────────
+const sections = [
+  ['sub_name','sub_email','sub_phone','sub_role','sub_firm'],
+  ['ins_name','ins_entity','ins_contact','ins_phone','ins_email','ins_addr'],
+  ['prop_addr','prop_state','prop_year','prop_sqft','prop_const','prop_occ','prop_losses'],
+  ['txn_type','txn_closing','txn_price','txn_loan','txn_bi'],
+  ['lndr_name','lndr_addr','lndr_min_bldg','lndr_flood'],
+  ['urgency']
+];
+const sectionNames = ['Broker / Lender Info','Property Owner Info','Property Details','Transaction Details','Lender Requirements','Coverage & Urgency'];
+
+function updateProgress() {
+  const form = document.getElementById('creForm');
+  let done = 0;
+  sections.forEach((fields, i) => {
+    const allFilled = fields.every(name => {
+      const el = form.querySelector('[name="' + name + '"]') || document.querySelector('input[name="' + name + '"]:checked');
+      return el && el.value && el.value.trim() !== '';
+    });
+    const pip = document.getElementById('pp' + (i + 1));
+    if (!pip) return;
+    pip.classList.remove('done', 'active');
+    if (allFilled) { pip.classList.add('done'); done = i + 1; }
+    else if (i === done) { pip.classList.add('active'); }
+  });
+  const next = Math.min(done, 5);
+  document.getElementById('progLabel').textContent = 'Section ' + (next + 1) + ' of 6 \u2014 ' + sectionNames[next];
+}
+
+document.getElementById('creForm').querySelectorAll('.form-input').forEach(el => {
+  el.addEventListener('change', updateProgress);
+  el.addEventListener('input', updateProgress);
+});
+
+// ── SUBMIT ───────────────────────────────────────────────
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const required = form.querySelectorAll('[required]');
+  let valid = true;
+  required.forEach(el => {
+    if (!el.value.trim()) {
+      el.style.borderColor = 'rgba(239,68,68,0.55)';
+      el.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.09)';
+      valid = false;
+    }
+  });
+  // Check property type radio
+  if (!form.querySelector('input[name="prop_type"]:checked')) {
+    document.querySelector('.prop-type-grid').style.outline = '2px solid rgba(239,68,68,0.4)';
+    valid = false;
+  }
+  if (!valid) {
+    const first = Array.from(required).find(el => !el.value.trim());
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const name = form.querySelector('[name="sub_name"]').value || 'you';
+  const urgency = form.querySelector('input[name="urgency"]:checked')?.value || 'standard';
+  const times = {
+    'standard': '1\u20132 business days',
+    'expedited': '1 business day',
+    'closing-this-week': 'same or next business day',
+    'same-day': 'within hours \u2014 watch for our call'
+  };
+
+  document.getElementById('successName').textContent = name;
+  document.getElementById('expectedTime').textContent = times[urgency] || '1 business day';
+  form.style.display = 'none';
+  document.getElementById('successState').style.display = 'block';
+  document.getElementById('mainFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetForm() {
+  const form = document.getElementById('creForm');
+  form.reset();
+  form.style.display = 'block';
+  document.getElementById('successState').style.display = 'none';
+  document.querySelector('.prop-type-grid').style.outline = '';
+  form.querySelectorAll('.form-input').forEach(el => {
+    el.style.borderColor = '';
+    el.style.boxShadow = '';
+  });
+  document.querySelectorAll('.prog-pip').forEach((p, i) => {
+    p.classList.remove('done', 'active');
+    if (i === 0) p.classList.add('active');
+  });
+  document.getElementById('progLabel').textContent = 'Section 1 of 6 \u2014 Broker / Lender Info';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── FAQ ──────────────────────────────────────────────────
+function toggleFaq(q) {
+  const i = q.closest('.faq-item');
+  const open = i.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('open'));
+  if (!open) i.classList.add('open');
+}
+
+// ── FIELD RESET ON FOCUS ──────────────────────────────────
+document.getElementById('creForm').querySelectorAll('.form-input[required]').forEach(input => {
+  input.addEventListener('focus', function () {
+    this.style.borderColor = '';
+    this.style.boxShadow = '';
+  });
+});
+</script>
+</body>
+</html>
